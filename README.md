@@ -18,8 +18,6 @@ public double addUtilization(String room, LocalDate date) — отбирает �
 
 24 модульных проверок + 15 строк CSV.
 
-№2: интервалы комнаты R1 10:00–11:00 и 13:00–14:30. SelfCheck выводит false; первое строгое сравнение ложно, второе истинно, оператор && даёт false. Буфер также соблюдён.
-
 ## Материалы
 
 - [DECISIONS.md](DECISIONS.md)

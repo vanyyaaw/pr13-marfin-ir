@@ -28,7 +28,7 @@ public class SelfCheck {
         BookingService s = new BookingService(repo);
         test("01 Длительность бронирования", () -> require(b.duration().toMinutes() == 60));
         test("02 Получение полей бронирования", () -> require(b.id().equals("B1") && b.roomId().equals("R1") && b.start().equals(at(10,0)) && b.end().equals(at(11,0))));
-        test("03 Интервалы не пересекаются (допвопрос №2)", () -> { boolean result=s.overlaps(b,at(13,0),at(14,30)); System.out.println("10:00-11:00 / 13:00-14:30 -> " + result + " (" + (result ? "пересекаются" : "не пересекаются") + ")"); require(!result); });
+        test("03 Интервалы не пересекаются", () -> require(!s.overlaps(b,at(12,0),at(13,0))));
         test("04 Частичное пересечение интервалов", () -> require(s.overlaps(b,at(10,30),at(11,30))));
         test("05 Касание границ интервалов", () -> require(!s.overlaps(b,at(11,0),at(12,0))));
         test("06 Один интервал внутри другого", () -> require(s.overlaps(b,at(10,10),at(10,30))));
